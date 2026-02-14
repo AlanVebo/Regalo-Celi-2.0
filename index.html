@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un regalito para ti ☁️💙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cinna-blue: #b9e2f5;
+            --cinna-pink: #ffc0cb;
+            --white: #ffffff;
+            --text-dark: #5ba3cc;
+        }
+
+        body {
+            background-color: var(--cinna-blue);
+            background-image: radial-gradient(white 15%, transparent 16%), radial-gradient(white 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Evita scroll por la lluvia de elementos */
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 85%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 4px solid var(--white);
+            position: relative;
+            z-index: 10;
+            animation: fadeInCard 1.5s ease-out;
+        }
+
+        @keyframes fadeInCard {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cinna-img {
+            width: 160px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        h1 {
+            color: var(--text-dark);
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin: 10px 0;
+        }
+
+        .poem {
+            font-style: italic;
+            color: #555;
+            line-height: 1.6;
+            background: #f0faff;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px dashed var(--cinna-blue);
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+
+        .letter-content {
+            margin-top: 15px;
+            color: #444;
+            font-size: 1rem;
+        }
+
+        /* Estilos del Botón Sorpresa */
+        #btn-sorpresa {
+            background: var(--cinna-blue);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            font-family: 'Quicksand';
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(185, 226, 245, 0.5);
+            margin-top: 10px;
+        }
+
+        #btn-sorpresa:hover {
+            transform: scale(1.05);
+            background: #a1d4ed;
+        }
+
+        #msg-sorpresa {
+            display: none;
+            font-weight: bold;
+            color: #ff8fa3;
+            margin-top: 15px;
+            font-size: 1.1rem;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #aaa;
+            letter-spacing: 1px;
+        }
+
+        .heart-icon {
+            color: var(--cinna-pink);
+            display: inline-block;
+            animation: beat 0.8s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img src="nosotros.jpg" alt="Cinnamoroll" class="cinna-img">
+        
+        <h1>Para mi amor</h1>
+
+        <div class="poem">
+            "Admiro la luz que desprendes al caminar,<br>
+            tu fuerza y tu brillo no dejan de asombrar.<br>
+            Eres mi refugio, mi paz y mi anhelo,<br>
+            la nube más dulce que bajó del cielo.<br><br>
+
+            No eres solo un sueño, eres mi realidad,<br>
+            mi San Valentín por toda la eternidad.<br>
+            Me encantas entera, de principio a fin,<br>
+            mi amor infinito, mi eterno jardín."
+        </div>
+
+        <div class="letter-content">
+            <p>Gracias por ser la parte más dulce de mi mundo. <span class="heart-icon">❤️</span></p>
+        </div>
+
+        <div style="min-height: 80px;">
+            <button id="btn-sorpresa">¡Toca aquí, mi vida! ✨</button>
+            <p id="msg-sorpresa"></p>
+        </div>
+
+        <div class="footer">
+            CON AMOR, SOLO PARA TI ✨
+        </div>
+    </div>
+
+    <script>
+        // 1. Lógica del Botón Sorpresa
+        const btn = document.getElementById('btn-sorpresa');
+        const msg = document.getElementById('msg-sorpresa');
+        
+        const frases = [
+            "¡Eres lo mejor que me pasó! 💙",
+            "Mi lugar favorito es a tu lado ☁️",
+            "Te quiero más que a los rollitos de canela 🥯",
+            "Eres mi San Valentín eterno ✨",
+            "Sos la persona más linda del universo 🌎"
+        ];
+
+        btn.addEventListener('click', () => {
+            const fraseAleatoria = frases[Math.floor(Math.random() * frases.length)];
+            msg.innerText = fraseAleatoria;
+            msg.style.display = 'block';
+            
+            // Efecto de confeti pequeño al hacer click
+            for(let i=0; i<10; i++) {
+                createSparks(true);
+            }
+        });
+
+        // 2. Lluvia constante de elementos decorativos
+        function createSparks(isClick = false) {
+            const symbols = ['☁️', '💙', '✨', '🤍', '🌸', '🥯'];
+            const spark = document.createElement('div');
+            spark.className = 'sparkle';
+            spark.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            spark.style.left = Math.random() * 100 + 'vw';
+            spark.style.top = isClick ? '50vh' : '-5vh';
+            spark.style.fontSize = Math.random() * (30 - 15) + 15 + 'px';
+            spark.style.opacity = Math.random();
+            
+            document.body.appendChild(spark);
+
+            const duration = Math.random() * 3 + 3;
+            
+            spark.animate([
+                { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                { transform: `translateY(110vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'linear'
+            });
+
+            setTimeout(() => spark.remove(), duration * 1000);
+        }
+
+        // Crear elementos continuamente
+        setInterval(() => createSparks(false), 600);
+    </script>
+</body>
+</html>

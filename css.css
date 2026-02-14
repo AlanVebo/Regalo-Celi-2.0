@@ -1,0 +1,20 @@
+.cinna-img {
+    width: 200px; /* Un poco más grande para que se luzcan ustedes */
+    height: 200px;
+    object-fit: cover; /* Esto hace que la foto se recorte en círculo/cuadrado sin estirarse */
+    border-radius: 50%; /* La hace circular, muy estilo Sanrio */
+    border: 5px solid var(--cinna-blue);
+}
+body {
+    background-color: var(--cinna-blue);
+    /* ... tus otros estilos ... */
+    overflow-x: hidden; /* Evita que se mueva hacia los lados */
+    overflow-y: auto;   /* ¡ESTO permite bajar y subir! */
+    min-height: 100vh;
+}
+.card {
+    width: 90%;          /* Usa el 90% del ancho del celular */
+    max-width: 400px;    /* Pero no más de 400px en PC */
+    margin: 20px auto;   /* Centra la carta y le da aire arriba y abajo */
+    /* ... el resto de tus estilos ... */
+}
